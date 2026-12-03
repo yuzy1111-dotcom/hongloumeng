@@ -115,13 +115,14 @@ button:hover {
     pointer-events: none;
 }
 
-/* 1. 調高立繪比例，讓上半身與腰間配飾完整露在對話框上方 */
+/* 1. 正在說話的角色：圖層拉高到 z-index: 5，確保永遠疊在最前面！ */
 .char-sprite {
     position: absolute;
-    bottom: 2%;              /* 稍微往上提一點，避免腰間香囊被對話框吃掉 */
-    height: 90vh;            /* 高度從 85vh 增加到 90vh，服飾細節更清楚 */
+    bottom: 2%;
+    height: 90vh;
     width: auto;
     display: block;
+    z-index: 5; /* 【關鍵新增】預設說話者在上層 */
     filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
     
     opacity: 0;
@@ -158,11 +159,11 @@ button:hover {
     transform: translate(-50%, 0);
 }
 
-/* 日式 AVG 演出：正在說話的角色高亮，傾聽者微微變暗退後 */
+/* 2. 沒說話的傾聽者（.dim）：除了微微變暗，圖層降到 z-index: 2 退到後面 */
 .char-sprite.dim {
+    z-index: 2; /* 【關鍵新增】退到說話者後方 */
     filter: brightness(0.72) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
 }
-
 
 /* 當劇情走到第 2 句（showCharacter: true）時，加上這個 class 讓她柔和浮現 */
 #character-img.show {
@@ -237,4 +238,16 @@ button:hover {
     background: #8b3a3a;
     color: #fff8eb;
     transform: translateX(6px); /* 日式 AVG 常見的右移微互動 */
+}
+/* 3. 【順便修復】手機版或窄螢幕下，讓雙人站得更開、立繪稍微縮小，徹底解決重疊！ */
+@media (max-width: 768px) {
+    .char-sprite {
+        height: 75vh; /* 手機螢幕較窄，立繪稍微縮小一點比例更協調 */
+    }
+    .pos-left {
+        left: 20%;    /* 左邊角色更靠左 */
+    }
+    .pos-right {
+        left: 80%;    /* 右邊角色更靠右 */
+    }
 }
