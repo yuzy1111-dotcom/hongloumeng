@@ -115,14 +115,14 @@ button:hover {
     pointer-events: none;
 }
 
-/* 1. 正在說話的角色：圖層拉高到 z-index: 5，確保永遠疊在最前面！ */
+/* 1. 正在說話的角色（預設狀態）：圖層強制設為最高 10 */
 .char-sprite {
     position: absolute;
     bottom: 2%;
     height: 90vh;
     width: auto;
     display: block;
-    z-index: 5; /* 【關鍵新增】預設說話者在上層 */
+    z-index: 10 !important; /* 【關鍵】強制說話者永遠浮在最上層 */
     filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
     
     opacity: 0;
@@ -159,9 +159,9 @@ button:hover {
     transform: translate(-50%, 0);
 }
 
-/* 2. 沒說話的傾聽者（.dim）：除了微微變暗，圖層降到 z-index: 2 退到後面 */
+/* 2. 沒說話的傾聽者（.dim）：除了變暗，圖層強制降為 1 退到最底層 */
 .char-sprite.dim {
-    z-index: 2; /* 【關鍵新增】退到說話者後方 */
+    z-index: 1 !important; /* 【關鍵】強制退到說話者後方 */
     filter: brightness(0.72) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
 }
 
@@ -184,7 +184,7 @@ button:hover {
     border: 2px solid #b58a62;
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.25);
-    z-index: 10;
+    z-index: 20;
 }
 
 .character-name {
