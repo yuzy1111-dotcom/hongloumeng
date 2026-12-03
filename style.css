@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 全站改用優雅的思源宋體，更有古典小說感 */
+body {
+    font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+    background: #f4e8dc;
+    color: #5c302e;
+}
+
+/* 首頁 */
+.game-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 換成封面圖片，並加上一層微微暗角襯托標題框 */
+    background-image:
+        linear-gradient(rgba(40, 20, 20, 0.25), rgba(40, 20, 20, 0.45)),
+        url("images/image_47584448.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px;
+}
+
+.title-box {
+    text-align: center;
+    background: rgba(255, 248, 238, 0.9);
+    padding: 55px 30px;
+    border: 2px solid #b58a62;
+    border-radius: 8px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-family: "Ma Shan Zheng", "Noto Serif TC", cursive, serif;
+    font-size: 68px;          /* 書法字放大一點更有氣勢 */
+    font-weight: normal;
+    letter-spacing: 16px;
+    margin-bottom: 18px;
+    color: #7a2626;
+    text-shadow: 2px 3px 6px rgba(92, 48, 46, 0.2); /* 加上淡淡墨韻陰影 */
+}
+
+/* 副標題「一場大觀園中的紅塵舊夢」 */
+.title-box p {
+    font-family: "Noto Serif TC", serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    margin-bottom: 38px;
+}
+
+/* 按鈕 */
+button {
+    background: #8b3a3a;
+    color: white;
+    border: none;
+    padding: 15px 45px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a94b4b;
+}
+
+/* 劇情場景 */
+.story-screen {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(
+            rgba(30, 20, 15, 0.08),
+            rgba(30, 20, 15, 0.18)
+        ),
+        url("images/grand_garden.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 劇情場景（加上背景切換平滑過渡） */
+.story-screen {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(rgba(30, 20, 15, 0.08), rgba(30, 20, 15, 0.18)),
+        url("images/grand_garden.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.6s ease-in-out;
+}
+
+/* 舞台容器 */
+.character-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 1. 調高立繪比例，讓上半身與腰間配飾完整露在對話框上方 */
+.char-sprite {
+    position: absolute;
+    bottom: 2%;              /* 稍微往上提一點，避免腰間香囊被對話框吃掉 */
+    height: 90vh;            /* 高度從 85vh 增加到 90vh，服飾細節更清楚 */
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+    
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease, filter 0.3s ease;
+}
+
+/* 單人居中站位 */
+.pos-center {
+    left: 50%;
+    transform: translate(-50%, 15px);
+}
+.pos-center.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* 雙人對話：左側站位（薛寶釵） */
+.pos-left {
+    left: 28%;
+    transform: translate(-50%, 15px);
+}
+.pos-left.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* 雙人對話：右側站位（林黛玉） */
+.pos-right {
+    left: 72%;
+    transform: translate(-50%, 15px);
+}
+.pos-right.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* 日式 AVG 演出：正在說話的角色高亮，傾聽者微微變暗退後 */
+.char-sprite.dim {
+    filter: brightness(0.72) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+
+/* 當劇情走到第 2 句（showCharacter: true）時，加上這個 class 讓她柔和浮現 */
+#character-img.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 對話框 */
+.dialogue {
+    position: absolute;
+    bottom: 2.5%;            /* 更貼近螢幕最下方 */
+    left: 8%;                /* 左右留白多一點，視覺更修長精緻 */
+    width: 84%;
+    min-height: 135px;       /* 從原本 210px 縮小到 135px，省出大量畫面空間 */
+    padding: 16px 28px 48px 28px; /* 內距變緊湊，文字與按鈕依然不重疊 */
+    background: rgba(255, 248, 235, 0.85); /* 透明度調高（0.94 -> 0.85），隱約透出後方的裙擺 */
+    backdrop-filter: blur(4px); /* 加上微霧玻璃質感，更有現代 AVG 精緻度 */
+    border: 2px solid #b58a62;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    z-index: 10;
+}
+
+.character-name {
+    display: inline-block;
+    background: #8b3a3a;
+    color: white;
+    padding: 4px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.dialogue p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 5px;
+    padding-right: 110px;
+}
+
+.dialogue button {
+    position: absolute;
+    right: 22px;
+    bottom: 14px;
+    padding: 8px 22px;
+    font-size: 15px;
+}
+
+/* 選項按鈕容器 */
+.choices-container {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+/* 選項按鈕本體（覆蓋原本右下角絕對定位的 button 樣式） */
+.dialogue .choice-btn {
+    position: static;
+    width: 100%;
+    text-align: left;
+    background: rgba(139, 58, 58, 0.1);
+    color: #5c302e;
+    border: 1.5px solid #8b3a3a;
+    padding: 7px 16px;
+    font-size: 15px;
+    border-radius: 5px;
+    transition: all 0.25s ease;
+}
+
+.dialogue .choice-btn:hover {
+    background: #8b3a3a;
+    color: #fff8eb;
+    transform: translateX(6px); /* 日式 AVG 常見的右移微互動 */
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紅樓夢</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- 遊戲首頁 -->
+    <div class="game-container" id="home-screen">
+        <div class="title-box">
+            <h1>紅樓夢</h1>
+            <p>一場大觀園中的紅塵舊夢</p>
+            <button onclick="startGame()">開始遊戲</button>
+        </div>
+    </div>
+
+    <!-- 遊戲劇情畫面 -->
+    <div class="story-screen" id="story-screen">
+
+        <!-- 背景音樂播放器（已內建 loop 自動無限循環） -->
+        <audio id="bgm-player" src="audio/Autumn Leaf  by 紐卡 (紐卡のChen).mp3" loop></audio>
+
+        <!-- 右上角古風音樂開關按鈕 -->
+        <button id="bgm-btn" class="bgm-toggle" onclick="toggleBGM()">🔊 音樂：開</button>
+
+        <!-- 左、中、右 三個立繪站位 -->
+        <div class="character-stage">
+            <img id="char-left" class="char-sprite pos-left" src="" alt="左側角色">
+            <img id="char-center" class="char-sprite pos-center" src="" alt="中央角色">
+            <img id="char-right" class="char-sprite pos-right" src="" alt="右側角色">
+        </div>
+
+        <!-- 對話框 -->
+        <div class="dialogue">
+            <div class="character-name">旁白</div>
+
+            <p id="dialogue-text">
+                大觀園中，春意正濃……
+            </p>
+
+            <div id="choices-box" class="choices-container"></div>
+
+            <button id="next-btn" onclick="nextDialogue()">繼續 ▶</button>
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
