@@ -818,6 +818,33 @@ function nextDialogue() {
         nextBtn.textContent = "全劇終・重新遊玩";
         nextBtn.onclick = function() {
             alert("恭喜完成《紅樓夢》互動視覺小說！\n\n點擊「確定」可重新開始，體驗其他分支與結局！");
+            
+            // 【新增】預先載入所有場景背景與角色立繪，消除切換白屏與卡頓
+function preloadAllImages() {
+    const imageUrls = new Set();
+
+    // 自動收集劇本裡所有出現過的背景與立繪路徑
+    Object.values(storyNodes).forEach(nodeList => {
+        nodeList.forEach(scene => {
+            if (scene.bg) imageUrls.add(scene.bg);
+            if (scene.chars) {
+                Object.values(scene.chars).forEach(charObj => {
+                    if (charObj && charObj.img) imageUrls.add(charObj.img);
+                });
+            }
+        });
+    });
+
+    // 讓瀏覽器在背景提前下載所有圖片
+    imageUrls.forEach(url => {
+        const img = new Image();
+        img.src = url;
+    });
+}
+
+// 網頁一載入首頁就立刻開始背景預載
+window.addEventListener("DOMContentLoaded", preloadAllImages);
+
             startGame();
         };
     }
