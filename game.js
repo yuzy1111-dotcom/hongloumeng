@@ -819,11 +819,12 @@ function nextDialogue() {
         nextBtn.onclick = function() {
             alert("恭喜完成《紅樓夢》互動視覺小說！\n\n點擊「確定」可重新開始，體驗其他分支與結局！");
             
-            // 【新增】預先載入所有場景背景與角色立繪，消除切換白屏與卡頓
+            // 儲存已預載的圖片物件，防止手機瀏覽器偷清記憶體
+const preloadedCache = [];
+
 function preloadAllImages() {
     const imageUrls = new Set();
 
-    // 自動收集劇本裡所有出現過的背景與立繪路徑
     Object.values(storyNodes).forEach(nodeList => {
         nodeList.forEach(scene => {
             if (scene.bg) imageUrls.add(scene.bg);
@@ -835,15 +836,47 @@ function preloadAllImages() {
         });
     });
 
-    // 讓瀏覽器在背景提前下載所有圖片
+    let loadedCount = 0;
+    const totalCount = imageUrls.size;
+    const startBtn = document.querySelector("#home-screen button");
+
+    if (startBtn && totalCount > 0) {
+        startBtn.textContent = "畫卷載入中 (0/" + totalCount + ")...";
+    }
+
     imageUrls.forEach(url => {
         const img = new Image();
         img.src = url;
+        preloadedCache.push(img); // 鎖定在記憶體裡
+
+        // 載入並強制解碼完成後更新進度
+        const onDone = () => {
+            loadedCount++;
+            if (startBtn) {
+                if (loadedCount < totalCount) {
+                    startBtn.textContent = "畫卷載入中 (" + loadedCount + "/" + totalCount + ")...";
+                } else {
+                    startBtn.textContent = "開始遊戲";
+                }
+            }
+        };
+
+        if (img.decode) {
+            img.decode().then(onDone).catch(onDone);
+        } else {
+            img.onload = onDone;
+            img.onerror = onDone;
+        }
     });
 }
 
-// 網頁一載入首頁就立刻開始背景預載
-window.addEventListener("DOMContentLoaded", preloadAllImages);
+// 確保無論何時執行都能立刻觸發預載
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", preloadAllImages);
+} else {
+    preloadAllImages();
+}
+
 
             startGame();
         };
