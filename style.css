@@ -127,6 +127,7 @@ button:hover {
     
     opacity: 0;
     transition: opacity 0.6s ease, transform 0.6s ease, filter 0.3s ease;
+    will-change: opacity, transform; /* 開啟硬體加速，立繪浮現不卡頓 */
 }
 
 /* 單人居中站位 */
