@@ -259,7 +259,7 @@ button:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0;
+    z-index: 0 !important;
     filter: brightness(0.92); /* 取代原本的暗色漸層濾鏡 */
     pointer-events: none;
 }
