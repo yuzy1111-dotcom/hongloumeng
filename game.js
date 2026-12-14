@@ -819,7 +819,11 @@ function nextDialogue() {
         nextBtn.onclick = function() {
             alert("恭喜完成《紅樓夢》互動視覺小說！\n\n點擊「確定」可重新開始，體驗其他分支與結局！");
             
-            // 儲存已預載的圖片物件，防止手機瀏覽器偷清記憶體
+            startGame();
+        };
+    }
+}
+
 const preloadedCache = [];
 
 function preloadAllImages() {
@@ -836,49 +840,36 @@ function preloadAllImages() {
         });
     });
 
-    let loadedCount = 0;
     const totalCount = imageUrls.size;
+    let loadedCount = 0;
     const startBtn = document.querySelector("#home-screen button");
 
     if (startBtn && totalCount > 0) {
+        startBtn.disabled = true;
         startBtn.textContent = "畫卷載入中 (0/" + totalCount + ")...";
     }
 
     imageUrls.forEach(url => {
         const img = new Image();
-        img.src = url;
-        preloadedCache.push(img); // 鎖定在記憶體裡
+        preloadedCache.push(img);
 
-        // 載入並強制解碼完成後更新進度
-        const onDone = () => {
+        const handleComplete = () => {
             loadedCount++;
             if (startBtn) {
                 if (loadedCount < totalCount) {
                     startBtn.textContent = "畫卷載入中 (" + loadedCount + "/" + totalCount + ")...";
                 } else {
+                    startBtn.disabled = false;
                     startBtn.textContent = "開始遊戲";
                 }
             }
         };
 
-        if (img.decode) {
-            img.decode().then(onDone).catch(onDone);
-        } else {
-            img.onload = onDone;
-            img.onerror = onDone;
-        }
+        img.onload = handleComplete;
+        img.onerror = handleComplete;
+        img.src = url;
     });
 }
 
-// 確保無論何時執行都能立刻觸發預載
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", preloadAllImages);
-} else {
-    preloadAllImages();
-}
+window.onload = preloadAllImages;
 
-
-            startGame();
-        };
-    }
-}
