@@ -181,7 +181,6 @@ button:hover {
     min-height: 135px;       /* 從原本 210px 縮小到 135px，省出大量畫面空間 */
     padding: 16px 28px 48px 28px; /* 內距變緊湊，文字與按鈕依然不重疊 */
     background: rgba(255, 248, 235, 0.85); /* 透明度調高（0.94 -> 0.85），隱約透出後方的裙擺 */
-    backdrop-filter: blur(4px); /* 加上微霧玻璃質感，更有現代 AVG 精緻度 */
     border: 2px solid #b58a62;
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.25);
@@ -251,4 +250,16 @@ button:hover {
     .pos-right {
         left: 80%;    /* 右邊角色更靠右 */
     }
+}
+
+/* 【新增】獨立背景圖層：用 <img> 取代 CSS background-image，實現零空白秒切 */
+#bg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.92); /* 取代原本的暗色漸層濾鏡 */
+    pointer-events: none;
 }
