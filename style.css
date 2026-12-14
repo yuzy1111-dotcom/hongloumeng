@@ -263,3 +263,7 @@ button:hover {
     filter: brightness(0.92); /* 取代原本的暗色漸層濾鏡 */
     pointer-events: none;
 }
+/* 2. 對話框與右上角音樂按鈕：強制拉到最上層 (z-index: 20) */
+.dialogue, .bgm-toggle {
+    z-index: 20 !important;
+}
