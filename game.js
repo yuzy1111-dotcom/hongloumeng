@@ -704,15 +704,16 @@ function renderScene() {
     const nodeList = storyNodes[gameState.currentNode];
     const scene = nodeList[gameState.stepIndex];
 
-    const storyScreen = document.getElementById("story-screen");
     const nameBox = document.querySelector(".character-name");
     const textBox = document.getElementById("dialogue-text");
     const choicesBox = document.getElementById("choices-box");
     const nextBtn = document.getElementById("next-btn");
 
-    if (scene.bg) {
-        storyScreen.style.backgroundImage =
-            'linear-gradient(rgba(30, 20, 15, 0.08), rgba(30, 20, 15, 0.18)), url("' + scene.bg + '")';
+    const bgLayer = document.getElementById("bg-layer");
+    if (scene.bg && bgLayer) {
+        if (!bgLayer.src.endsWith(scene.bg)) {
+            bgLayer.src = scene.bg;
+        }
     }
 
     if (scene.bgm) {
